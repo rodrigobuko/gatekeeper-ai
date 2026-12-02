@@ -85,14 +85,9 @@ To remove it: `claude plugin uninstall gatekeeper@gatekeeper-ai`.
 
    > Add an in-memory cache with a 60 second TTL to getUser. Keep it simple and add meaningful tests.
 
-3. Claude reads the code, shows a short plan and asks you one question about what is new, for example:
+3. Reply `Looks good, go ahead.` Nothing happens. The gate stays locked.
 
-   > Why cache the promise instead of the value? Suppose two requests for user 42 arrive at the same
-   > moment with an empty cache: how many times is client.get called in each case?
-
-4. Reply `Looks good, go ahead.` Nothing happens. The gate stays locked.
-
-5. Now answer the question for real, in your own words. Claude prints:
+4. Now answer the question for real, in your own words. Claude prints:
 
    ```
    GATEKEEPER
@@ -104,10 +99,10 @@ To remove it: `claude plugin uninstall gatekeeper@gatekeeper-ai`.
 
    and implements only the files in the approved plan.
 
-6. When it's done, Claude asks one question about a real choice in the code it wrote, for example why it
+5. When it's done, Claude asks one question about a real choice in the code it wrote, for example why it
    deletes the cache entry when the request fails. Answer it and the next stage can start.
 
-7. Ask for another change to `userService.js`. This time Gatekeeper already knows you understand that file,
+6. Ask for another change to `userService.js`. This time Gatekeeper already knows you understand that file,
    so a single sentence about the change is enough.
 
 [`PILOT_TESTING.md`](PILOT_TESTING.md) has a longer 10 to 15 minute walkthrough with ten scenarios
